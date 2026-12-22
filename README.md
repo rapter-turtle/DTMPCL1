@@ -6,8 +6,8 @@
 
 | 설정 | 모양 |
 |---|---|
-| `\submissiontrue` (기본값) | 투고 규정에 맞춘 원고, 14쪽. 규정의 참고문헌 형식을 쓰고, 그림 설명 목록과 표를 참고문헌 뒤에 둡니다. |
-| `\submissionfalse` | 최근 게재 논문과 같은 모양, 12쪽. 표가 본문 안에 있습니다. |
+| `\submissiontrue` (기본값) | 투고 규정에 맞춘 원고, 15쪽. 규정의 참고문헌 형식을 쓰고, 그림 설명 목록과 표를 참고문헌 뒤에 둡니다. |
+| `\submissionfalse` | 최근 게재 논문과 같은 모양, 13쪽. 표가 본문 안에 있습니다. |
 
 > 이 저장소는 공개 상태입니다. 원고는 아직 게재 전이며, `USG.cls`와 Wiley 로고는 Wiley의 파일("All rights reserved")입니다.
 
@@ -19,6 +19,7 @@
 
 - [ ] **6.4절 끝:** 4.2 rad/s로 고정한 컷오프도 30회를 모두 통과하고, 보상 노력이 제안 기법과 거의 같습니다(16.07 대 16.05). 이 비교를 본문에 넣을지, 아니면 설계를 바꿔 차이를 벌릴지 정해야 합니다. 두 경우의 문장과 수치가 바로 아래 주석에 있습니다.
 - [ ] **6.5절 끝:** 고정 컷오프를 스위칭 마진 없이 인증하면 필요한 값이 7.1에서 4.0 rad/s로 내려갑니다.
+- [ ] **신규성 문장(서론, `novelty.tex`):** 가장 가까운 두 논문 [Qin 외(IEEE TVT 2026)](https://doi.org/10.1109/TVT.2026.3734587)와 [Xu 외(Ocean Engineering 2026)](https://doi.org/10.1016/j.oceaneng.2026.128145)는 초록만 확인했습니다. 전문을 읽고 문장을 확정하세요.
 
 **저자가 채울 내용**
 
@@ -117,6 +118,7 @@ git archive --format=zip --add-file=main.bbl -o supplementary.zip HEAD reference
 올리기 전에 확인할 것:
 
 - [ ] `\todo`가 하나도 남지 않았는지 확인
+- [ ] 새로 나온 유사 논문이 있는지 마지막으로 검색
 - [ ] 코드와 데이터를 공개 저장소에 올리고 Data Availability Statement에 링크 기입. 대상은 MATLAB 코드와 `figures/src/`입니다.
 - [ ] [Wiley의 AI 사용 지침](https://www.wiley.com/en-us/publishing/article/ai-guidelines)에 따라 사용 도구와 범위를 고지
 - [ ] 투고 화면에 입력할 정보 준비: 짧은 제목(70자 이하, `Bandwidth-Optimized Dynamic Tube MPC`), 연구비 번호, 교정을 볼 저자의 주소·이메일·전화·팩스

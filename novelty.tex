@@ -6,13 +6,14 @@
 \documentclass[10pt,a4paper]{article}
 \usepackage[T1]{fontenc}
 \usepackage{mathptmx}
-\usepackage[margin=25mm]{geometry}
+\usepackage[hmargin=22mm,vmargin=18mm]{geometry}
 \usepackage{enumitem}
 \usepackage{xcolor}
 \usepackage[hidelinks]{hyperref}
 
 \newcommand{\todo}[1]{\textcolor{red}{[#1]}}
-\newcommand{\doi}[1]{\href{https://doi.org/#1}{doi:#1}}
+\urlstyle{same}
+\newcommand{\doi}[1]{\href{https://doi.org/#1}{doi:\nolinkurl{#1}}}
 \setlength{\parindent}{0pt}
 \setlength{\parskip}{6pt}
 \setlength{\emergencystretch}{1em}
@@ -29,7 +30,7 @@
 
 \subsection*{What is new}
 
-Tube-based model predictive control (MPC) schemes that cancel an estimated disturbance usually fix the bandwidth of the compensation filter offline. To our knowledge, the only exception is an earlier manuscript by the authors, which gives no guarantees (see below). This manuscript makes the bandwidth a decision variable of the optimal control problem and proves that the constraints remain satisfied. Three results are new:
+Tube-based model predictive control (MPC) schemes that cancel an estimated disturbance usually fix the bandwidth of the compensation filter offline, and the few published schemes that vary it use an adaptation rule. This manuscript makes the bandwidth a decision variable of the tube MPC problem and proves that the constraints remain satisfied. An earlier manuscript by the authors optimizes it without guarantees (see below). Three results are new:
 
 \begin{enumerate}
 \item \textbf{An error bound for a time-varying cutoff} (Lemma 1, Corollary 1). The known bound is inversely proportional to a constant cutoff and can be violated right after the cutoff increases. The new bound adds a switching margin that follows from the slew limit of the cutoff.
@@ -40,12 +41,16 @@ Tube-based model predictive control (MPC) schemes that cancel an estimated distu
 \subsection*{Difference from the closest published work}
 
 \begin{itemize}
-\item \textbf{Dynamic tube MPC} (Lopez et al., 2019, \doi{10.23919/ACC.2019.8814758}) also optimizes a bandwidth online. It is the bandwidth of a sliding mode feedback that dominates the worst-case uncertainty. Here, it is the bandwidth of a filter that cancels the estimated disturbance, so the tube depends on the estimation residual instead of the worst case.
+\item \textbf{MPC with a varying observer bandwidth.} Qin et al.\ (2026, \doi{10.1109/TVT.2026.3734587}) optimize the bandwidth increment of an extended state observer in a robust Lyapunov-based MPC. Zhang et al.\ (2025, \doi{10.1109/TMECH.2025.3569858}) and Xu et al.\ (2026, \doi{10.1016/j.oceaneng.2026.128145}) combine tube MPC with observers whose gain follows an adaptation rule. Here, one quadratic program plans the bandwidth and the tube that depends on it, and robust constraint satisfaction is proven. \todo{Please confirm after reading the full texts of Qin et al.\ and Xu et al.; only their abstracts were checked.}
+\item \textbf{Dynamic tube MPC} (Lopez et al., 2019, \doi{10.23919/ACC.2019.8814758}; Bastos and Franco, 2025, \doi{10.1002/rnc.6598}) also optimizes a bandwidth online. It is the bandwidth of a feedback that dominates the worst-case uncertainty. Here, it is the bandwidth of a filter that cancels the estimated disturbance, so the tube depends on the estimation residual instead of the worst case.
 \item \textbf{Homothetic tube MPC} (Rakovi\'c et al., 2012, \doi{10.1016/j.automatica.2012.05.003}) optimizes the tube scaling for a fixed disturbance set. Here, the disturbance set itself depends on a decision variable.
-\item \textbf{MPC with disturbance compensation} (Zhang et al., 2023, \doi{10.1016/j.automatica.2023.111101}; Tao et al., 2024, \doi{10.23919/ACC60939.2024.10644611}) shrinks the tube by canceling the estimate, but the compensation bandwidth is a fixed design parameter.
+\item \textbf{MPC with disturbance compensation} (Zhang et al., 2023, \doi{10.1016/j.automatica.2023.111101}; Tao et al., 2026, \doi{10.1016/j.automatica.2026.113142}) shrinks the tube by canceling the estimate, but the compensation bandwidth is a fixed design parameter.
+\item \textbf{Estimators with a time-varying bandwidth} (Zhang et al., 2023, \doi{10.1002/rnc.6864}; Song et al., 2025, \doi{10.1007/s11768-025-00278-2}) change the bandwidth along a prescribed function of time or restrict its rate of change to ensure stability. Here, the cutoff is a decision variable, and the error bound holds for every cutoff sequence within the slew limit.
 \end{itemize}
 
 \subsection*{Relation to earlier work by the authors}
+
+Two published papers by the authors combine $\mathcal{L}_1$ adaptive control with MPC for surface vehicles (OCEANS 2025, \doi{10.1109/OCEANS58557.2025.11104739}; Ocean Engineering, 2026, \doi{10.1016/j.oceaneng.2026.128113}). \todo{Please confirm:} They use neither a tube nor an online-optimized bandwidth.
 
 \todo{Please state whether the earlier manuscript is published, under review, or unpublished. If it is public, also cite it in the paper. Proposed text:} An earlier manuscript by the authors, ``Dynamic Tube-based MPC with $\mathcal{L}_1$ Adaptation for Quadrotors,'' already optimizes the filter cutoff inside the nominal MPC and tests the idea on a simulated quadrotor. It uses the bound for a constant cutoff and proves neither feasibility nor stability. The bound for a time-varying cutoff, the convex formulation, and all proofs are new in the present manuscript.
 
