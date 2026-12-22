@@ -1,0 +1,53 @@
+%% ijrnc-submission.sty
+%%
+%% Layout for the submission. It implements the author guidelines of the
+%% International Journal of Robust and Nonlinear Control (December 2026) where the
+%% published papers look different:
+%%   * numbered citations in square brackets with the reference style of the
+%%     guidelines (WileyNJD-VANCOUVER.bst, loaded by the class option VANCOUVER),
+%%   * the running title on the title page,
+%%   * after the references, the complete list of figure legends and then every
+%%     table on a page of its own.
+%% main.tex loads this file while \submissiontrue is set. The source keeps the
+%% tables where they belong in the text; only the output changes.
+
+\NeedsTeXFormat{LaTeX2e}
+\ProvidesPackage{ijrnc-submission}[2026/12/22 Author guidelines of IJRNC]
+
+\setcitestyle{numbers,square}
+
+%% --------------------------------------------------------- running title
+%% \titlemark, which the class never prints, goes below the correspondence line.
+\renewcommand\corres[1]{%
+  \gdef\@corresinfo{#1\par\textbf{Running title:~}\@titlemark}}
+
+%% --------------------------------------------------------- figure legends
+%% The legends are read from the list of figures (main.lof).
+\newcommand\ijrnc@legend[4]{\par
+  {\def\numberline##1{\textbf{FIGURE~##1}\hspace{6pt}|\hspace{6pt}}#2\par}}
+\AtEndDocument{%
+  \bmsubsection*{Figure Legends}%
+  \begingroup
+    \parindent\z@ \parskip5.3pt \@plus 1pt\relax
+    \let\contentsline\ijrnc@legend
+    \@starttoc{lof}%
+  \endgroup}
+
+%% ----------------------------------------------------------------- tables
+%% endfloat writes the tables to main.ttt and prints them at the end. It also
+%% relaxes the float parameters, which are restored for the figures.
+\edef\ijrnc@floats{%
+  \def\noexpand\topfraction{\topfraction}%
+  \def\noexpand\bottomfraction{\bottomfraction}%
+  \def\noexpand\textfraction{\textfraction}}
+\newcommand\efloatpostamble{} % the class counts the page in progress as the last one
+\RequirePackage[tablesonly,nolists,noheads,nomarkers]{endfloat}
+\ijrnc@floats
+\AtBeginDelayedFloats{\global\@fptop\z@} % global: the last table is printed after the group
+
+%% Order at the end of the document: legends, tables, and only then the page
+%% count of the class ("1 of 14").
+\DeclareHookRule{enddocument}{ijrnc-submission}{before}{endfloat}
+\DeclareHookRule{enddocument}{endfloat}{before}{USG}
+
+\endinput

@@ -1,0 +1,23 @@
+# LaTeX output (the figures in figures/ and images/ are tracked)
+/main.pdf
+/novelty.pdf
+/supplementary.zip
+*.aux
+*.bbl
+*.blg
+*.fdb_latexmk
+*.fls
+*.lof
+*.log
+*.out
+*.pag
+*.synctex.gz
+*.toc
+*.ttt
+*.xdv
+
+# Python and editors
+__pycache__/
+.venv/
+.vscode/
+.DS_Store

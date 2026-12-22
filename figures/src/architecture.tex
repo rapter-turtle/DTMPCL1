@@ -1,0 +1,42 @@
+% Control architecture (first figure of the paper).
+% Compile with:  pdflatex architecture.tex   and move the PDF to figures/
+\documentclass[border=1pt]{standalone}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath}
+\usepackage{stix2}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,positioning}
+\definecolor{accent}{HTML}{257DE0}
+\definecolor{ink}{HTML}{191919}
+\definecolor{edge}{HTML}{8C8C8C}
+\begin{document}
+\fontsize{8}{9.6}\selectfont
+\begin{tikzpicture}[
+  x=1cm,y=1cm,color=ink,line width=0.6pt,>={Latex[length=1.6mm,width=1.4mm]},
+  block/.style={draw=edge,fill=white,rounded corners=1.2pt,align=center,minimum height=0.86cm,inner sep=2pt},
+  sum/.style={draw=edge,circle,minimum size=0.36cm,inner sep=0pt},
+  lab/.style={inner sep=1.5pt}]
+  \node[block,minimum width=2.25cm,minimum height=1.35cm,draw=accent,line width=0.9pt] (qp) at (1.13,2.3)
+    {convex QP $\mathcal{P}_N(t)$\\[1pt] plans $\bar{\mathbf{x}},\,\bar{\mathbf{u}},\,\alpha,\,\nu$};
+  \node[sum] (s) at (4.0,2.3) {$+$};
+  \node[block,minimum width=1.75cm] (plant) at (6.45,2.3) {plant \\ $(A,B)$};
+  \node[block,minimum width=2.25cm] (fb) at (4.0,3.75) {tube feedback\\ $K(\mathbf{x}_t-\bar{\mathbf{x}}_{0|t})$};
+  \node[block,minimum width=1.95cm] (lpf) at (4.0,0.5) {low-pass filter\\ cutoff $\omega_{c,t}$};
+  \node[block,minimum width=1.75cm] (dob) at (6.45,0.5) {disturbance\\ observer};
+  \draw[->] (qp.east) -- node[lab,above] {$\bar{\mathbf{u}}_{0|t}$} (s.west);
+  \draw[->] (s.east) -- node[lab,above,pos=0.45] {$\mathbf{u}_t$} (plant.west);
+  \draw[->] (fb.south) -- (s.north);
+  \draw[->] (lpf.north) -- node[lab,right] {$\mathbf{u}_{a,t}$} (s.south);
+  \draw[->] (qp.north) |- node[lab,above,pos=0.72] {$\bar{\mathbf{x}}_{0|t}$} (fb.west);
+  \draw[->,accent,line width=1.1pt] (qp.south) |- node[lab,above,pos=0.74,text=ink] {$\omega_{c,t}=1/\nu_{0|t}$} (lpf.west);
+  \draw (plant.east) -- (8.0,2.3);
+  \draw[->] (8.0,2.3) |- (fb.east);
+  \draw[->] (8.0,2.3) |- (dob.east);
+  \fill (8.0,2.3) circle (0.9pt);
+  \node[lab,right] at (8.0,2.55) {$\mathbf{x}_t$};
+  \draw[->] (dob.west) -- node[lab,above] {$\hat{\mathbf{d}}_t$} (lpf.east);
+  \draw[->] (6.45,3.3) node[lab,right,yshift=-1.5pt] {$\mathbf{d}_t$} -- (plant.north);
+  \fill (5.2,2.3) circle (0.9pt);
+  \draw[->] (5.2,2.3) -- (5.2,1.35) -- (6.05,1.35) -- (6.05,0.93);
+\end{tikzpicture}
+\end{document}

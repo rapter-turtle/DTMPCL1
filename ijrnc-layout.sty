@@ -1,0 +1,109 @@
+%% ijrnc-layout.sty
+%%
+%% Optional fine tuning for the Wiley class USG.cls. It moves the output closer
+%% to the typeset papers of the International Journal of Robust and Nonlinear
+%% Control. The distances were measured in papers published in 2025 and 2026.
+%%
+%% The file changes the appearance only. To return to the plain class output,
+%% delete \usepackage{ijrnc-layout} in main.tex; the manuscript still compiles.
+
+\NeedsTeXFormat{LaTeX2e}
+\ProvidesPackage{ijrnc-layout}[2026/12/22 Look of the published IJRNC papers]
+\RequirePackage{etoolbox}
+
+\newcommand\ijrnc@failed[1]{%
+  \PackageWarning{ijrnc-layout}{The class has changed; #1 not adapted}}
+
+%% ---------------------------------------------------------------- paragraphs
+%% Paragraphs, theorem-like environments, and lists are separated by one blank
+%% line, and so are a heading and its text. Headings are not hyphenated.
+\newlength\ijrnc@line
+\setlength\ijrnc@line{11.5pt}
+
+\g@addto@macro\maketitle{\parskip=1\ijrnc@line \@plus 1.5pt \@minus .5pt\relax}
+
+\newcommand\ijrnc@head{%
+  \hyphenpenalty\@M \exhyphenpenalty\@M \rightskip\z@ \@plus 1fil\relax
+  \fontsize{10}{12}\selectfont\bfseries}
+\renewcommand\section{\@startsection{section}{1}{\z@}%
+  {-13pt \@plus -2pt \@minus -1pt}{.1pt}{\ijrnc@head}}
+\renewcommand\subsection{\@startsection{subsection}{2}{\z@}%
+  {-11pt \@plus -2pt \@minus -1pt}{.1pt}{\ijrnc@head}}
+
+\newcommand\ijrnc@thmskip{\thm@preskip\ijrnc@line \thm@postskip\z@skip}
+\g@addto@macro\th@WBstyleone{\ijrnc@thmskip}
+\g@addto@macro\th@WBstylethree{\ijrnc@thmskip}
+\expandafter\patchcmd\csname\string\proof\endcsname
+  {\topsep6\p@\@plus6\p@\relax}{\topsep\z@skip}{}{\ijrnc@failed{proofs}}
+\patchcmd\itemize{\topsep12\@p@t}{\topsep\z@skip}{}{\ijrnc@failed{lists}}
+
+%% Remark 1 (Title). Only the word "Remark" is italic.
+\newtheoremstyle{WBstyletwo}{\ijrnc@line}{0pt}{\normalfont}{}{\itshape}{.}{5pt}%
+  {\thmname{#1}{\normalfont\thmnumber{ #2}\thmnote{ (#3)}}}
+
+%% ----------------------------------------------------------- algorithms, code
+%% The published papers set algorithm steps and program names in Courier.
+\renewcommand\ttdefault{pcr}
+
+%% ------------------------------------------------------------------ captions
+%% FIGURE 1 | Text, TABLE 1 | Text, and ALGORITHM 1 | Text, without letter
+%% spacing. The algorithm has no rule above its caption.
+\def\fnum@figure{\textbf{FIGURE~\thefigure}\hspace{6pt}|\hskip-2pt}
+\def\fnum@table{\textbf{TABLE~\thetable}\hspace{6pt}|\hskip-2pt}
+
+\RequirePackage{caption} % already loaded by the class
+\DeclareCaptionFont{ijrnc}{\fontsize{8}{10}\selectfont}
+\DeclareCaptionLabelSeparator{ijrnc}{\hspace{6pt}|\hspace{6pt}}
+\DeclareCaptionStyle{ruled}{font=ijrnc,labelfont=bf,labelsep=ijrnc,strut=0}
+\floatname{algorithm}{ALGORITHM}
+\renewcommand\fs@ruled{%
+  \let\@fs@capt\floatc@ruled
+  \def\@fs@pre{}%
+  \def\@fs@mid{\kern3pt\hrule\kern4pt}%
+  \def\@fs@post{\kern4pt\hrule\relax}%
+  \let\@fs@iftopcapt\iftrue}
+
+%% --------------------------------------------------------------- first page
+%% The bottom rule of the first page is placed at the height of the rule on the
+%% other pages; with the class default, the footer overlaps the last lines.
+\ifdefined\foot@titlepage@lift
+  \setlength\foot@titlepage@lift{-21pt}%
+\else
+  \ijrnc@failed{first-page footer}%
+\fi
+
+%% The class omits the separator only after a fourth affiliation. Omit it after
+%% the last one instead.
+\expandafter\patchcmd\csname\string\@@address\endcsname
+  {\setcounter{lastauthor}{4}}{\setcounter{lastauthor}{\addcount}}%
+  {}{\ijrnc@failed{affiliations}}
+
+%% -------------------------------------------------------------- back matter
+%% The first back-matter heading draws a rule and switches to 8 pt, which is
+%% kept for the references and for an appendix.
+\newif\ifijrnc@back
+\newcommand\ijrnc@startback{\par
+  \parskip\z@skip
+  \addpenalty\@secpenalty
+  \vskip 14pt \@plus 2pt
+  \noindent\rule{\columnwidth}{.4pt}\par
+  \fontsize{8}{10}\selectfont
+  \nobreak\vskip 14pt
+  \@nobreaktrue}
+\renewcommand\bmsubsection{%
+  \ifijrnc@back\else \global\ijrnc@backtrue \ijrnc@startback \fi
+  \@startsection{subsection}{2}{\z@}%
+    {-14pt \@plus -1pt \@minus -1pt}{5.3pt}{\fontsize{8}{10}\selectfont\bfseries}}
+
+\renewcommand\bibsection{\bmsubsection*{References}}
+\renewcommand\bibfont{\fontsize{8}{10}\selectfont}
+\renewcommand\bibnumfmt[1]{#1.}
+\renewcommand\NAT@bibsetnum[1]{%
+  \labelwidth\z@ \labelsep.35em \leftmargin\z@ \itemindent\labelsep
+  \parsep5.3pt \@plus 1pt \@minus .5pt\relax}
+
+%% Links break after "https://", not after "https:".
+\def\UrlBigBreaks{}
+\g@addto@macro\UrlNoBreaks{\do\:}
+
+\endinput

@@ -1,0 +1,56 @@
+%% novelty.tex
+%% Novelty statement. The International Journal of Robust and Nonlinear Control
+%% requires a novelty file with every submission; its author guidelines specify
+%% neither form nor length. Upload novelty.pdf together with the manuscript.
+
+\documentclass[10pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{mathptmx}
+\usepackage[margin=25mm]{geometry}
+\usepackage{enumitem}
+\usepackage{xcolor}
+\usepackage[hidelinks]{hyperref}
+
+\newcommand{\todo}[1]{\textcolor{red}{[#1]}}
+\newcommand{\doi}[1]{\href{https://doi.org/#1}{doi:#1}}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{6pt}
+\setlength{\emergencystretch}{1em}
+\setlist{nosep,itemsep=3pt}
+\pagestyle{empty}
+\hyphenation{bandwidth}
+
+\begin{document}
+
+\section*{Novelty Statement}
+
+{\raggedright\textbf{Manuscript:} Dynamic Tube-Based Model Predictive Control With an Online-Optimized $\mathcal{L}_1$ Compensation Bandwidth\\
+\textbf{Authors:} Kiyong Park, Changyu Lee, and Jinwhan Kim\par}
+
+\subsection*{What is new}
+
+Tube-based model predictive control (MPC) schemes that cancel an estimated disturbance usually fix the bandwidth of the compensation filter offline. To our knowledge, the only exception is an earlier manuscript by the authors, which gives no guarantees (see below). This manuscript makes the bandwidth a decision variable of the optimal control problem and proves that the constraints remain satisfied. Three results are new:
+
+\begin{enumerate}
+\item \textbf{An error bound for a time-varying cutoff} (Lemma 1, Corollary 1). The known bound is inversely proportional to a constant cutoff and can be violated right after the cutoff increases. The new bound adds a switching margin that follows from the slew limit of the cutoff.
+\item \textbf{A convex formulation} (Section 4). In the inverse cutoff, the tube scaling obeys a linear inequality. A single quadratic program therefore plans the nominal trajectory, the tube, and the bandwidth.
+\item \textbf{Closed-loop guarantees} (Theorems 1 and 2, Corollary 2). Recursive feasibility, robust constraint satisfaction, a cost decrease of the nominal system, and an input-to-state bound on the tube error are proven.
+\end{enumerate}
+
+\subsection*{Difference from the closest published work}
+
+\begin{itemize}
+\item \textbf{Dynamic tube MPC} (Lopez et al., 2019, \doi{10.23919/ACC.2019.8814758}) also optimizes a bandwidth online. It is the bandwidth of a sliding mode feedback that dominates the worst-case uncertainty. Here, it is the bandwidth of a filter that cancels the estimated disturbance, so the tube depends on the estimation residual instead of the worst case.
+\item \textbf{Homothetic tube MPC} (Rakovi\'c et al., 2012, \doi{10.1016/j.automatica.2012.05.003}) optimizes the tube scaling for a fixed disturbance set. Here, the disturbance set itself depends on a decision variable.
+\item \textbf{MPC with disturbance compensation} (Zhang et al., 2023, \doi{10.1016/j.automatica.2023.111101}; Tao et al., 2024, \doi{10.23919/ACC60939.2024.10644611}) shrinks the tube by canceling the estimate, but the compensation bandwidth is a fixed design parameter.
+\end{itemize}
+
+\subsection*{Relation to earlier work by the authors}
+
+\todo{Please state whether the earlier manuscript is published, under review, or unpublished. If it is public, also cite it in the paper. Proposed text:} An earlier manuscript by the authors, ``Dynamic Tube-based MPC with $\mathcal{L}_1$ Adaptation for Quadrotors,'' already optimizes the filter cutoff inside the nominal MPC and tests the idea on a simulated quadrotor. It uses the bound for a constant cutoff and proves neither feasibility nor stability. The bound for a time-varying cutoff, the convex formulation, and all proofs are new in the present manuscript.
+
+\subsection*{Originality}
+
+\todo{Please confirm:} The manuscript is original, has not been published, and is not under consideration by another journal.
+
+\end{document}
